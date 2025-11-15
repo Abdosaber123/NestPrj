@@ -12,8 +12,7 @@ export class RolesGuard implements CanActivate {
     const request = context.switchToHttp().getRequest()
     const roles = this.reflector.getAllAndMerge(Roles,[context.getHandler() , context.getClass()])
     const PublicVal = this.reflector.get('PUBLIC',context.getHandler())
-    console.log('roles',roles);
-    console.log('public',PublicVal);
+
     
     if(PublicVal) return true;
     if(!roles.includes(request.user.role))

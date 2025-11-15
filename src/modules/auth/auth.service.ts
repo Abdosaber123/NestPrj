@@ -12,11 +12,13 @@ import { JwtService } from '@nestjs/jwt';
 import { verifyEmailDTO } from './dto/verifyemailDTO';
 import { genrateOTP } from 'src/helpers/genrateOtp';
 import { forgetPasswordDTO } from './dto/forgetPasswrdDTO';
+import { UserRipo } from '@Model/common/user.ripo';
 
 @Injectable()
 export class AuthService {
   constructor(
     private readonly customerRipo: CustomerRipo,
+    private readonly userRipo: UserRipo,
     private readonly config: ConfigService,
     private readonly jwb: JwtService
   ) { }
@@ -51,7 +53,7 @@ export class AuthService {
     return custommerOtp;
   }
   async login(loginDTO: loginDTO) {
-    const custommerExits = await this.customerRipo.exits({ email: loginDTO.email })
+    const custommerExits = await this.userRipo.exits({ email: loginDTO.email })
     const match = await bcrypt.compare(loginDTO.password, custommerExits?.password || "dd")
     if (!custommerExits) throw new UnauthorizedException("Not Valid")
     if (!match) throw new UnauthorizedException("Not Valid");

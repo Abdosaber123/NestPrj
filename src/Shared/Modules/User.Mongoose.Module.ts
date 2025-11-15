@@ -1,3 +1,4 @@
+import { UserRipo } from "@Model/common/user.ripo";
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
 import { AdminRepo } from "src/Model/Admin/AdminRipo";
@@ -17,7 +18,7 @@ import { SelleryRipo } from "src/Model/seller/SellerRipo";
         ]}])
     ],
     controllers:[],
-    providers:[SelleryRipo , AdminRepo , CustomerRipo],
-    exports:[SelleryRipo , AdminRepo , CustomerRipo]
+    providers:[SelleryRipo , AdminRepo , CustomerRipo,UserRipo],
+    exports:[SelleryRipo , AdminRepo , CustomerRipo,UserRipo]
 })
 export class UserMongooseModule {}
